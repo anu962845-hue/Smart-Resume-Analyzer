@@ -24,6 +24,12 @@
     "plugins": [
       "expo-sharing",
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "0c6c4f2d-942a-47b0-8004-b73306c736e2"
+      }
+    },
+    "owner": "anurag.32"
   }
 }
