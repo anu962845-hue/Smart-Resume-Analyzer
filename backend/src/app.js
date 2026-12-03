@@ -9,6 +9,9 @@ const resumeRoutes = require('./routes/resumeRoutes');
 
 const app = express();
 
+// Render and other reverse proxies forward client IP via X-Forwarded-For
+app.set('trust proxy', 1);
+
 app.use(helmet());
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
@@ -25,6 +28,14 @@ const apiLimiter = rateLimit({
 });
 
 app.use('/api', apiLimiter);
+
+app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    service: 'Smart Resume Analyzer API',
+    health: '/api/health',
+  });
+});
 
 app.get('/api/health', (_req, res) => {
   res.json({
