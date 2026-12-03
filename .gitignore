@@ -1,0 +1,21 @@
+# Python virtual environment
+.venv/
+
+# Dependencies
+node_modules/
+
+# Environment variables & local runtime data
+.env
+backend/.env
+backend/data/
+backend/uploads/
+
+# Expo & build artifacts
+.expo/
+dist/
+web-build/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
